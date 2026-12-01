@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-05-pedro-leopoldo',
-  number: 3,
+  number: 4,
   title: 'Brasilidades em Pedro Leopoldo',
   start: '2026-05-15T12:00:00-03:00',
   end: '2026-05-17T18:00:00-03:00',

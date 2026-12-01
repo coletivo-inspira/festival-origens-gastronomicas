@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-08-pampulha',
-  number: 6,
+  number: 7,
   title: 'Frutas do Mundo',
   start: '2026-08-15T10:00:00-03:00',
   end: '2026-08-16T20:00:00-03:00',

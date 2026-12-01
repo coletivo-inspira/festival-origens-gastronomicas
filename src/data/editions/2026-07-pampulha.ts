@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-07-pampulha',
-  number: 5,
+  number: 6,
   title: 'Frio & Fogo — Festival de Inverno',
   start: '2026-07-18T10:00:00-03:00',
   end: '2026-07-19T20:00:00-03:00',

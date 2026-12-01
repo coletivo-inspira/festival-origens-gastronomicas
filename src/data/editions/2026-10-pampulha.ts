@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-10-pampulha',
-  number: 9,
+  number: 10,
   title: 'A Grande Celebração — Encerramento de 2026',
   start: '2026-10-17T10:00:00-03:00',
   end: '2026-10-18T21:00:00-03:00',

@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-09-lagoa-santa',
-  number: 7,
+  number: 8,
   title: 'Texas Country Fest',
   start: '2026-09-11T17:00:00-03:00',
   end: '2026-09-13T20:00:00-03:00',

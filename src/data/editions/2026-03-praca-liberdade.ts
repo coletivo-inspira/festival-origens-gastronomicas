@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-03-praca-liberdade',
-  number: 1,
+  number: 2,
   title: 'Edição Brasilidades',
   start: '2026-03-07T12:00:00-03:00',
   end: '2026-03-08T18:00:00-03:00',

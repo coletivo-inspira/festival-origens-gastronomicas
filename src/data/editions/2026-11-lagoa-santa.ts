@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-11-lagoa-santa',
-  number: 10,
+  number: 11,
   title: 'Churrasco Fest Brasil',
   start: '2026-11-13T17:00:00-03:00',
   end: '2026-11-15T21:00:00-03:00',

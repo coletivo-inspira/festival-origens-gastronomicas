@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-06-sete-lagoas',
-  number: 4,
+  number: 5,
   title: 'Festa Junina',
   start: '2026-06-05T17:00:00-03:00',
   end: '2026-06-07T20:00:00-03:00',

@@ -4,7 +4,7 @@ export const site = {
   name: 'Festival Origens Gastronômicas',
   tagline: 'O maior e melhor festival gastronômico de Minas',
   // ⚠️ Confirmar: nº de edições já realizadas (destaques do Instagram vão da 1ª à 10ª).
-  editionsHeld: 10,
+  editionsHeld: 11,
   about:
     'O Festival Origens Gastronômicas reúne cozinhas de todo tipo, música ao vivo e a família inteira num só lugar. Já passou por Belo Horizonte e Lagoa Santa, sempre com muita gastronomia, fogo e boa música.',
 };

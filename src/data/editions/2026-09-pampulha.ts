@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-09-pampulha',
-  number: 8,
+  number: 9,
   title: 'Já que Minas não tem mar',
   start: '2026-09-19T10:00:00-03:00',
   end: '2026-09-20T21:00:00-03:00',

@@ -2,7 +2,7 @@ import { defineEdition } from '../types';
 
 export default defineEdition({
   id: '2026-04-pampulha',
-  number: 2,
+  number: 3,
   title: 'Volta ao Mundo',
   start: '2026-04-18T12:00:00-03:00',
   end: '2026-04-19T18:00:00-03:00',
