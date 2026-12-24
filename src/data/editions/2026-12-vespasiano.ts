@@ -15,6 +15,31 @@ export default defineEdition({
     { iso: '2026-12-19', hours: '12h às 23h' },
     { iso: '2026-12-20', hours: '10h às 20h' },
   ],
+  // Fonte: cartaz "Programação completa" publicado no Instagram.
+  schedule: [
+    { iso: '2026-12-18', shows: [
+      { time: '17h00', title: 'Abertura do evento e acendimento das luzes de Natal', kind: 'info' },
+      { time: '19h30', title: 'Parada do Papai Noel, com Coral Vespasiano', kind: 'show' },
+      { time: '21h00', title: 'Banda Like Five', kind: 'show' },
+      { time: '23h00', title: 'Encerramento', kind: 'info' },
+    ] },
+    { iso: '2026-12-19', shows: [
+      { time: '12h00', title: 'Abertura do evento e acendimento das luzes de Natal', kind: 'info' },
+      { time: '13h00', title: 'Banda Bullets', kind: 'show' },
+      { time: '15h30', title: 'Vitória Pinheiro e banda', kind: 'show' },
+      { time: '18h00', title: 'Banda Eletricidade', kind: 'show' },
+      { time: '20h30', title: 'Banda Locomotiva Rock', kind: 'show' },
+      { time: '23h00', title: 'Encerramento', kind: 'info' },
+    ] },
+    { iso: '2026-12-20', shows: [
+      { time: '10h00', title: 'Abertura do evento e acendimento das luzes de Natal', kind: 'info' },
+      { time: '11h00', title: 'Dom Preto', kind: 'show' },
+      { time: '13h30', title: 'Carol Rodrigues', kind: 'show' },
+      { time: '16h00', title: 'Coral Vespasiano', kind: 'show' },
+      { time: '17h00', title: 'Ângelo Reis', kind: 'show' },
+      { time: '20h00', title: 'Encerramento', kind: 'info' },
+    ] },
+  ],
   amenities: [
     'Chegada especial do Papai Noel e Casa do Papai Noel',
     'Decoração natalina e espaços instagramáveis',

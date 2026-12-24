@@ -27,7 +27,7 @@ export const generalFaq = [
   { group: 'sobre', q: 'O que é o Festival Origens Gastronômicas?', a: 'Uma feira gastronômica de Minas Gerais com dezenas de cozinhas, chopp, drinks, música ao vivo e espaço para a família. Cada edição tem um tema diferente, e já são {n} edições.' },
   { group: 'sobre', q: 'Onde as edições acontecem?', a: 'Já aconteceram em {cities}. O local de cada edição é divulgado aqui no site e no Instagram do festival.' },
   { group: 'visita', q: 'A entrada é paga?', a: 'Na maioria das edições a entrada é gratuita; o consumo nas cozinhas e bares é pago à parte. A página de cada edição informa.' },
-  { group: 'visita', q: 'Preciso retirar ingresso?', a: 'Nas edições com entrada gratuita, não: é só chegar. Se alguma edição tiver ingresso, isso aparece na página dela e no Instagram.' },
+  { group: 'visita', q: 'Preciso retirar ingresso?', a: 'Depende da edição. Em algumas é preciso retirar um ingresso gratuito antes, pelo link da bio do Instagram (foi assim na A Grande Celebração, pelo Sympla); em outras é só chegar (como na Vila de Natal). O Instagram do festival sempre avisa.' },
   { group: 'visita', q: 'Quais são as bandas e atrações?', a: 'A programação de shows é divulgada no Instagram do festival perto de cada edição e aparece aqui no site, na página da edição.' },
   { group: 'visita', q: 'Tem espaço para crianças?', a: 'Sim, a maioria das edições tem espaço kids, e algumas têm atrações extras, como a mini fazendinha da Vila de Natal. O que cada edição oferece aparece na página dela.' },
   { group: 'visita', q: 'Tem estacionamento?', a: 'Depende do local. Quando há estacionamento no local, isso é informado na página da edição e nos posts do Instagram.' },

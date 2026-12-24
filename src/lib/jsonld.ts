@@ -33,7 +33,7 @@ const organization = (siteUrl: string): Node => ({
 });
 
 function eventNode(siteUrl: string, e: Edition, url: string): Node {
-  const performers = Array.from(new Set(getSlots(e).filter((x) => x.kind === 'show' && x.title !== 'DJ').map((x) => x.title)));
+  const performers = Array.from(new Set(getSlots(e).filter((x) => x.kind === 'show' && x.title !== 'DJ' && !/papai noel/i.test(x.title)).map((x) => x.title)));
   const img = bannerOf(e.id) ?? coverOf(e.id);
   return {
     '@type': 'Event',
