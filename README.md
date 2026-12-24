@@ -25,7 +25,7 @@ O site se ajusta **sozinho pela data**: próxima edição → acontecendo agora 
 
 ## Fotos e vídeo
 
-Coloque os arquivos em `src/assets/media/` (veja o `LEIAME.md` lá). Eles aparecem sozinhos: `hero.mp4`/`hero.webp` no topo, `gallery/` na galeria e `expositores/<slug>.webp` nos cartões. A logo (`public/logo.webp`, `logo-sm.webp`, `favicon.png`, `og.jpg`) foi gerada do arquivo em 1024 px enviado pelo organizador, com o fundo removido. Se vier um PNG/SVG transparente de origem, vale trocar.
+Coloque os arquivos em `src/assets/media/` (veja o `LEIAME.md` lá). Eles aparecem sozinhos: `edicoes/<id>/1.webp…` nos cartões, no topo e na página de cada edição, `gallery/` na galeria e `expositores/<slug>.webp` nos cartões de expositor. As fotos atuais vieram dos destaques do Instagram (liberadas pelo produtor); para trocar por versões em alta, substitua os arquivos com o mesmo nome. A logo (`public/logo.webp`, `logo-sm.webp`, `favicon.png`, `og.jpg`) foi gerada do arquivo em 1024 px enviado pelo organizador, com o fundo removido. Se vier um PNG/SVG transparente de origem, vale trocar.
 
 ## Variáveis (GitHub: Settings → Secrets and variables → Actions → **Variables**)
 
@@ -34,6 +34,7 @@ Coloque os arquivos em `src/assets/media/` (veja o `LEIAME.md` lá). Eles aparec
 | `VITE_SITE_URL` | domínio final, ex.: `https://seudominio.com.br` (canonical, sitemap, CNAME, imagem de compartilhamento) |
 | `VITE_FORM_ENDPOINT` | endereço do Apps Script (veja `docs/FORMULARIO-GOOGLE.md`) |
 | `VITE_GA_ID` | Google Analytics 4 (opcional; só mede se o visitante aceitar) |
+| `VITE_GOOGLE_SITE_VERIFICATION` | Código de verificação do Google Search Console (opcional; só o valor do `content`) |
 
 ## Domínio próprio no GitHub Pages
 

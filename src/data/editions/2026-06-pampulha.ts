@@ -1,0 +1,41 @@
+import { defineEdition } from '../types';
+
+export default defineEdition({
+  id: '2026-06-pampulha',
+  number: 5,
+  title: 'Festa Junina',
+  theme: 'Festa Junina',
+  start: '2026-06-20T10:00:00-03:00',
+  end: '2026-06-21T20:00:00-03:00',
+  venue: { name: 'Aeroporto da Pampulha (Praça Bagatelle)', city: 'Belo Horizonte', state: 'MG' },
+  free: true,
+  days: [
+    { iso: '2026-06-20', hours: '10h às 22h' },
+    { iso: '2026-06-21', hours: '10h às 20h' },
+  ],
+  amenities: [
+    'Gastronomia de diversos expositores',
+    'Comidas e doces juninos',
+    'Brincadeiras tradicionais e touro mecânico',
+    'Chopp gelado, drinks e vinhos',
+    'Música ao vivo e apresentações de quadrilha',
+    'Espaço Kids',
+    'Mais de 300 jogos de mesa',
+  ],
+  exhibitors: [
+    { name: 'Cozinha da Gi', category: 'Culinária mineira', specialties: ['Quentão', 'Choconhaque', 'Caldos'] },
+    { name: 'B&L Sweet Roll', category: 'Doces e sorvetes', specialties: ['Sorvete na chapa'] },
+    { name: 'Deliciê & Cia', category: 'Petiscos e porções', specialties: ['Torresmo de rolo com mandioca'] },
+    { name: 'Che Cocina', category: 'Cozinhas do mundo', specialties: ['Empanadas argentinas'] },
+    { name: 'Rita Alchaar Buffet', category: 'Massas e pizzas', specialties: ['Caldos'] },
+    { name: 'Crepe Food BH', category: 'Lanches e hambúrgueres', specialties: ['Crepes salgados e doces'] },
+    { name: 'Cozinha Mineira', category: 'Culinária mineira', specialties: ['Tropeiro', 'Galinhada', 'Arroz com costelinha'] },
+    { name: 'Break Brasa', category: 'Carnes e churrasco', specialties: ['Costela no fogo de chão'] },
+    { name: 'Renata Neves Confeitaria', category: 'Doces e sorvetes', specialties: ['Festival de fatias'] },
+    { name: 'Olívias Gourmet', category: 'Petiscos e porções', specialties: ['Produtos de milho'] },
+    { name: 'Annaká Hamburgueria', category: 'Lanches e hambúrgueres', specialties: ['Hambúrguer artesanal'] },
+    { name: 'Nossa Casa Vivi', category: 'Lanches e hambúrgueres', specialties: ['Pão com pernil', 'Pão com linguiça'] },
+  ],
+  summary: 'O primeiro arraiá do Aeroporto da Pampulha: comidas típicas, quadrilha, touro mecânico e música ao vivo durante todo o fim de semana, com entrada gratuita.',
+  instagram: 'https://www.instagram.com/stories/highlights/18050034122557087/',
+});

@@ -8,8 +8,8 @@ import type { ReactNode } from 'react';
 
 /** Layout compartilhado: navbar, conteúdo e rodapé. */
 const Layout = ({ children }: { children: ReactNode }) => (
-  <div className="min-h-screen bg-coal font-sans text-cream">
-    <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">Ir para o conteúdo</a>
+  <div className="min-h-screen bg-paper font-sans text-ink">
+    <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">Ir para o conteúdo</a>
     <Navbar />
     <main id="conteudo">{children}</main>
     <Footer />

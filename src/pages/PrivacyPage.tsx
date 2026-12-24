@@ -5,17 +5,17 @@ import { legal } from '../data/legal';
 import { contacts, site } from '../data/site';
 import { openCookiePrefs } from '../lib/consent';
 
-const H = ({ children }: { children: ReactNode }) => <h2 className="mb-3 mt-10 text-3xl leading-none text-gold md:text-4xl">{children}</h2>;
-const P = ({ children }: { children: ReactNode }) => <p className="mb-3 leading-relaxed text-cream/85">{children}</p>;
-const Li = ({ children }: { children: ReactNode }) => <li className="ml-5 list-disc leading-relaxed text-cream/85">{children}</li>;
+const H = ({ children }: { children: ReactNode }) => <h2 className="mb-3 mt-10 text-3xl leading-none text-tomato md:text-4xl">{children}</h2>;
+const P = ({ children }: { children: ReactNode }) => <p className="mb-3 leading-relaxed text-ink/85">{children}</p>;
+const Li = ({ children }: { children: ReactNode }) => <li className="ml-5 list-disc leading-relaxed text-ink/85">{children}</li>;
 
 const PrivacyPage = () => {
   const c = legal.controller;
   return (
     <Layout>
-      <article className="mx-auto max-w-3xl px-5 pb-20 pt-28 md:px-10 md:pt-36">
+      <article className="mx-auto max-w-3xl px-5 pb-20 pt-24 md:px-8 md:pt-32">
         <h1 className="text-[clamp(2.75rem,10vw,5rem)] leading-[0.9]">Política de Privacidade</h1>
-        <p className="mt-3 text-sm text-cream/60">Versão {legal.policyVersion} · atualizada em {legal.updatedAt}</p>
+        <p className="mt-3 text-sm text-ink/60">Versão {legal.policyVersion} · atualizada em {legal.updatedAt}</p>
 
         <H>1. Quem é o responsável pelos seus dados</H>
         <P>O responsável (controlador) pelos dados tratados neste site é <strong>{c.name}</strong>, CNPJ {c.cnpj}, com endereço em {c.address}, organizador do {site.name}.</P>
@@ -56,7 +56,7 @@ const PrivacyPage = () => {
         {analyticsConfigured ? (
           <>
             <P>Usamos apenas cookies de medição do Google Analytics, e somente depois do seu aceite. Não usamos cookies de publicidade. As fontes do site são servidas por nós, sem consultar terceiros.</P>
-            <button onClick={openCookiePrefs} className="mb-3 border-2 border-cream px-4 py-2 font-display text-lg uppercase tracking-wide hover:bg-cream hover:text-ink">Alterar minha preferência de cookies</button>
+            <button onClick={openCookiePrefs} className="mb-3 h-11 rounded-full border-2 border-ink px-5 text-sm font-bold hover:bg-ink hover:text-cream">Alterar minha preferência de cookies</button>
           </>
         ) : (
           <P>Este site não usa cookies de medição nem de publicidade. As fontes são servidas por nós, sem consultar terceiros. Guardamos no seu navegador apenas dados técnicos necessários ao funcionamento.</P>

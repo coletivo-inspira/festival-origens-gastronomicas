@@ -1,9 +1,9 @@
 import { useNow } from '../lib/phase';
 
 const Cell = ({ value, label }: { value: number; label: string }) => (
-  <div className="flex-1 border-2 border-cream/30 px-2 py-2 text-center">
-    <span className="block font-display text-4xl leading-none tabular-nums md:text-5xl">{String(value).padStart(2, '0')}</span>
-    <span className="mt-1 block text-[10px] font-semibold uppercase tracking-widest text-gold">{label}</span>
+  <div className="flex-1 rounded-xl bg-night px-2 py-2 text-center text-cream">
+    <span className="block font-display text-3xl leading-none tabular-nums md:text-4xl">{String(value).padStart(2, '0')}</span>
+    <span className="mt-1 block text-[10px] font-semibold uppercase tracking-widest text-mustard">{label}</span>
   </div>
 );
 

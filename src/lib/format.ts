@@ -55,3 +55,11 @@ export function monthLabel(start: string, end: string): string {
 
 export const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 export const listPt = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`);
+
+const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+/** Etiqueta curta de data: '18–20 dez' · '7–8 mar' · '28 nov – 2 dez' */
+export function shortRange(start: string, end: string): string {
+  const a = parts(start), b = parts(end);
+  if (a.y === b.y && a.m === b.m) return a.d === b.d ? `${a.d} ${MON[a.m - 1]}` : `${a.d}–${b.d} ${MON[a.m - 1]}`;
+  return `${a.d} ${MON[a.m - 1]} – ${b.d} ${MON[b.m - 1]}`;
+}

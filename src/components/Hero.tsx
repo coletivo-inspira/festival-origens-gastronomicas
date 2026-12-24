@@ -1,106 +1,120 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Navigation } from 'lucide-react';
-import { site } from '../data/site';
+import { ArrowRight, CalendarDays, Clock, MapPin, Navigation } from 'lucide-react';
 import type { Edition } from '../data/types';
 import { cn } from '../lib/cn';
-import { getDays, locationLine, mapsUrlFor, todayIso } from '../lib/editions';
-import { bigDays, formatRange, monthLabel, year } from '../lib/format';
-import { heroImage, heroVideo } from '../lib/media';
+import { editions, getDays, mapsUrlFor, ordinal, todayIso } from '../lib/editions';
+import { formatRange, year } from '../lib/format';
+import { bannerOf } from '../lib/media';
 import { trackEvent } from '../lib/analytics';
 import { useSite } from '../lib/phase';
+import { ui } from '../lib/ui';
 import Logo from './Logo';
 import LiveStatus from './LiveStatus';
-import Marquee from './Marquee';
 
-const marqueeFor = (e: Edition | null): string[] => {
-  if (!e) return [site.tagline, `${site.editionsHeld} edições`, 'Gastronomia', 'Música ao vivo'];
-  return [
-    e.free ? 'Entrada gratuita' : '',
-    e.stations ? `+${e.stations} estações gastronômicas` : '',
-    ...(e.amenities ?? []).filter((a) => !/estações/i.test(a)).slice(0, 4),
-  ].filter(Boolean);
+/** Cartão com a edição do momento: a próxima, a que está acontecendo ou a última. */
+const StatusCard = ({ e, mode, now }: { e: Edition; mode: 'before' | 'live' | 'archive'; now: number }) => {
+  const days = getDays(e);
+  const today = mode === 'live' ? todayIso(e, now) : undefined;
+  const label = mode === 'before' ? 'Próxima edição' : mode === 'live' ? 'Acontecendo agora' : 'Última edição';
+  return (
+    <div className={cn(ui.card, 'relative mx-auto mt-6 max-w-md p-5 text-ink md:p-6')}>
+      <p className={cn(ui.tag, 'absolute -top-3 left-5 shadow', mode === 'archive' ? 'bg-mustard text-ink' : 'bg-tomato text-cream')}>
+        {mode === 'live' && <span className="live-dot mr-1 h-2 w-2 rounded-full bg-cream" />}{label}
+      </p>
+      <p className="text-xs font-bold uppercase tracking-wider text-leaf">{ordinal(e.number)}{e.theme ? ` · ${e.theme}` : ''}</p>
+      <h2 className="mt-1 text-[clamp(1.9rem,7vw,2.6rem)] leading-[0.95]">{e.title.replace(/ — .*/, '')}</h2>
+      <ul className="mt-3 space-y-1.5 text-[15px] text-ink/80">
+        <li className="flex items-start gap-2"><CalendarDays size={17} className="mt-0.5 shrink-0 text-tomato" />{formatRange(e.start, e.end)} de {year(e.start)}{e.free ? ' · entrada gratuita' : ''}</li>
+        <li className="flex items-start gap-2"><MapPin size={17} className="mt-0.5 shrink-0 text-tomato" />{e.venue.name}, {e.venue.city}/{e.venue.state}</li>
+      </ul>
+
+      {mode !== 'archive' && days.some((d) => d.hours) && (
+        <ul className="mt-4 grid gap-2" style={{ gridTemplateColumns: `repeat(${Math.min(days.length, 4)}, minmax(0, 1fr))` }}>
+          {days.slice(0, 4).map((d) => (
+            <li key={d.iso} className={cn('rounded-xl px-2 py-2 text-center ring-1', today === d.iso ? 'bg-mustard ring-mustard' : 'bg-paper ring-ink/10')}>
+              <p className="font-display text-lg leading-none">{d.short} {d.date.slice(0, 2)}</p>
+              <p className="mt-1 flex items-center justify-center gap-1 text-[11px] font-semibold text-ink/70"><Clock size={11} />{d.hours}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {mode !== 'archive' && <div className="mt-5"><LiveStatus edition={e} live={mode === 'live'} now={now} /></div>}
+
+      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+        {mode === 'archive' ? (
+          <>
+            <Link to={`/edicoes/${e.id}`} className={ui.btnPrimary}>Ver como foi <ArrowRight size={17} /></Link>
+            <a href="/avise-me" className={ui.btnOutline}>Quero saber da próxima</a>
+          </>
+        ) : (
+          <>
+            <a href={mapsUrlFor(e)} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('hero_local')} className={ui.btnPrimary}><Navigation size={17} /> Ir para o local</a>
+            {e.schedule?.length
+              ? <Link to="/programacao" className={ui.btnOutline}>Programação</Link>
+              : <a href="/avise-me" className={ui.btnOutline}>Quero ser avisado</a>}
+          </>
+        )}
+      </div>
+      {mode === 'before' && !e.schedule?.length && <p className="mt-3 text-sm text-ink/60">Programação e expositores serão divulgados em breve.</p>}
+    </div>
+  );
+};
+
+/** "Mural" de cartazes oficiais: o da edição em destaque na frente, dois anteriores atrás. */
+const PosterWall = ({ featured }: { featured: Edition }) => {
+  const others = editions.filter((x) => x.id !== featured.id && bannerOf(x.id)).slice(0, 2);
+  const main = bannerOf(featured.id);
+  if (!main) return null;
+  return (
+    <div className="relative mx-auto w-[70%] max-w-[19rem] py-4 md:py-6">
+      {others[1] && (
+        <img src={bannerOf(others[1].id)} alt="" aria-hidden loading="lazy"
+          className="absolute left-[-14%] top-[12%] w-[62%] -rotate-[9deg] rounded-xl opacity-80 shadow-2xl ring-1 ring-cream/10" />
+      )}
+      {others[0] && (
+        <img src={bannerOf(others[0].id)} alt="" aria-hidden loading="lazy"
+          className="absolute right-[-14%] top-[4%] w-[62%] rotate-[8deg] rounded-xl opacity-90 shadow-2xl ring-1 ring-cream/10" />
+      )}
+      <Link to={`/edicoes/${featured.id}`} className="group relative block -rotate-1 transition duration-300 hover:rotate-0 hover:scale-[1.02]">
+        <img src={main} alt={`Cartaz oficial: ${featured.title}`} fetchPriority="high"
+          className="w-full rounded-2xl shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-cream/15" />
+        <span className="absolute -bottom-3 right-4 rotate-2 rounded-full bg-mustard px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink shadow">Cartaz oficial · {ordinal(featured.number)}</span>
+      </Link>
+    </div>
+  );
 };
 
 const Hero = () => {
   const { mode, edition, featured, now } = useSite();
-  const isEvent = mode !== 'archive' && edition;
-  const days = edition ? getDays(edition) : [];
-  const today = edition && mode === 'live' ? todayIso(edition, now) : undefined;
-  const items = marqueeFor(isEvent ? edition : null);
-  const marquee = items.length >= 2 ? items : [site.tagline, `${site.editionsHeld} edições`, 'Gastronomia', 'Música ao vivo'];
+  const e = mode === 'archive' ? featured : edition;
 
   return (
-    <section id="inicio" className="bg-coal">
-      <div className="grill relative overflow-hidden pt-20 pb-10 md:pt-32 md:pb-20">
-        {(heroVideo || heroImage) && (
-          <>
-            {heroVideo
-              ? <video src={heroVideo} poster={heroImage} autoPlay muted loop playsInline preload="metadata" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
-              : <img src={heroImage} alt="" aria-hidden fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />}
-            <div aria-hidden className="absolute inset-0 bg-coal/70" />
-          </>
-        )}
-        <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-12 md:px-10">
-          <div className="order-2 md:order-1">
-            {isEvent ? (
-              <>
-                <p className="inline-block -rotate-2 bg-cream px-3 py-1 font-display text-lg tracking-wide text-ink md:text-xl">{mode === 'before' ? 'Próxima edição · ' : ''}{edition.title}</p>
-                <h1 className="mt-4 text-[clamp(4.6rem,24vw,11rem)] leading-[0.8] md:text-[clamp(5rem,11vw,9rem)]">
-                  {bigDays(edition.start, edition.end)}
-                  <span className="mt-1 block text-[0.62em] leading-[0.9] text-ember">{monthLabel(edition.start, edition.end)}</span>
-                </h1>
-                <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-lg font-semibold">
-                  <span className="inline-flex items-center gap-1.5"><MapPin size={18} className="text-ember" />{locationLine(edition)}</span>
-                  {edition.free && <span className="bg-ember px-2.5 py-0.5 font-display text-xl uppercase tracking-wide text-ink">Entrada gratuita</span>}
-                </p>
+    <section id="inicio" className="relative overflow-hidden bg-night pt-16 text-cream">
+      {/* brilho quente de brasa */}
+      <div aria-hidden className="pointer-events-none absolute -left-40 top-10 h-[34rem] w-[34rem] rounded-full bg-tomato/25 blur-[120px]" />
+      <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 h-[28rem] w-[28rem] rounded-full bg-mustard/15 blur-[120px]" />
 
-                {days.some((d) => d.hours) && (
-                  <div className="mt-6 grid max-w-md border-2 border-cream/40" style={{ gridTemplateColumns: `repeat(${Math.min(days.length, 4)}, minmax(0, 1fr))` }}>
-                    {days.slice(0, 4).map((d) => (
-                      <div key={d.iso} className={cn('border-r-2 border-cream/40 px-2 py-3 text-center last:border-r-0', today === d.iso && 'bg-ember text-ink')}>
-                        <p className="font-display text-xl leading-none">{d.short} <span className="text-3xl">{d.date.slice(0, 2)}</span></p>
-                        <p className={cn('mt-1 text-xs font-semibold', today === d.iso ? 'text-ink' : 'text-cream/70')}>{d.hours}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <div className="mt-6"><LiveStatus edition={edition} live={mode === 'live'} now={now} /></div>
-
-                {!edition.schedule?.length && <p className="mt-5 max-w-md text-cream/80">Mais informações em breve. Cadastre-se para ser avisado.</p>}
-
-                <div className="mt-7 grid max-w-md gap-3">
-                  <a href={mapsUrlFor(edition)} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('hero_local')} className="flex h-14 items-center justify-center gap-2 border-2 border-gold font-display text-xl uppercase tracking-wide text-gold transition active:translate-y-0.5 hover:bg-gold hover:text-ink">
-                    <Navigation size={20} /> Ir para o local do evento
-                  </a>
-                  {mode === 'before' && !edition.schedule?.length && (
-                    <a href="/#avise-me" className="flex h-14 items-center justify-center bg-ember font-display text-xl uppercase tracking-wide text-ink transition hover:bg-gold">Quero ser avisado</a>
-                  )}
-                </div>
-              </>
-            ) : (
-              <>
-                <p className="inline-block -rotate-2 bg-cream px-3 py-1 font-display text-lg tracking-wide text-ink md:text-xl">Edição encerrada</p>
-                <h1 className="mt-4 text-[clamp(3.6rem,19vw,9rem)] leading-[0.82] md:text-[clamp(4rem,9vw,7.5rem)]">
-                  Obrigado
-                  {featured && <span className="mt-1 block text-[0.62em] leading-[0.9] text-ember">{featured.venue.city}</span>}
-                </h1>
-                <p className="mt-5 max-w-md font-semibold text-cream/90">{site.tagline}.</p>
-                {featured && <p className="mt-2 max-w-md text-cream/75">{featured.title} aconteceu em {formatRange(featured.start, featured.end)} de {year(featured.start)}. Em breve, novidades da próxima edição.</p>}
-                <div className="mt-7 grid max-w-md gap-3">
-                  <a href="/#avise-me" className="flex h-14 items-center justify-center bg-ember font-display text-xl uppercase tracking-wide text-ink transition active:translate-y-0.5 hover:bg-gold">Quero saber da próxima</a>
-                  <Link to="/edicoes" className="flex h-14 items-center justify-center border-2 border-cream font-display text-xl uppercase tracking-wide transition active:translate-y-0.5 hover:bg-cream hover:text-ink">Ver edições anteriores</Link>
-                </div>
-              </>
-            )}
-          </div>
-
-          <div className="order-1 flex justify-center md:order-2">
-            <Logo priority className="w-[52%] max-w-[22rem] drop-shadow-[0_18px_30px_rgba(0,0,0,0.6)] md:w-full md:max-w-md" />
-          </div>
+      <div className="relative mx-auto grid max-w-6xl gap-8 px-4 pb-12 pt-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-12 md:px-8 md:pb-20 md:pt-12">
+        {/* esquerda: logo em destaque + sobre o festival */}
+        <div className="text-center md:text-left">
+          <Logo priority className="mx-auto h-52 w-auto drop-shadow-[0_22px_36px_rgba(0,0,0,0.65)] md:mx-0 md:h-80" />
+          <h1 className={cn('mt-6 leading-[0.92]', 'text-[clamp(2.2rem,8vw,3.6rem)]')}>
+            Comida boa de <span className="text-mustard">todo canto</span>, num só lugar.
+          </h1>
+          <p className="mx-auto mt-4 max-w-lg text-base text-cream/80 md:mx-0 md:text-lg">
+            Sabores que contam histórias. Tradições que unem gerações. Gastronomia, música e diversão para a família inteira.
+          </p>
         </div>
+
+        {/* direita: cartaz da edição + quadro da edição */}
+        {e && (
+          <div>
+            <PosterWall featured={e} />
+            <StatusCard e={e} mode={mode} now={now} />
+          </div>
+        )}
       </div>
-      <div className="-rotate-1 scale-[1.03]"><Marquee items={marquee} /></div>
     </section>
   );
 };

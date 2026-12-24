@@ -5,44 +5,53 @@ import Gallery from '../components/Gallery';
 import Schedule from '../components/Schedule';
 import Exhibitors from '../components/Exhibitors';
 import Location from '../components/Location';
-import Editions from '../components/Editions';
-import Faq from '../components/Faq';
+import FoodRibbon from '../components/FoodRibbon';
+import ExhibitorsTeaser from '../components/ExhibitorsTeaser';
 import Waitlist from '../components/Waitlist';
-import { withExhibitors, withSchedule } from '../lib/editions';
+import Sponsors from '../components/Sponsors';
+import { allPhotos, type Photo } from '../lib/media';
 import { useSite } from '../lib/phase';
+
+/** Uma foto de cada edição (de preferência não a capa, que já aparece nos cartões), depois o resto. */
+const mixedPhotos = (limit: number): Photo[] => {
+  const byEdition = new Map<string, Photo[]>();
+  allPhotos.forEach((p) => { const k = p.editionId ?? p.src; byEdition.set(k, [...(byEdition.get(k) ?? []), p]); });
+  const first = [...byEdition.values()].map((list) => list[1] ?? list[0]);
+  const rest = allPhotos.filter((p) => !first.includes(p));
+  return [...first, ...rest].slice(0, limit);
+};
 
 /** A Home muda sozinha: edição a caminho/acontecendo (programação, expositores, local) ou site institucional pós-evento. */
 const Home = () => {
   const s = useSite();
   const e = s.edition;
+  const photos = mixedPhotos(12);
 
   if (e) {
     return (
       <Layout>
         <Hero />
+        <FoodRibbon />
         {e.schedule?.length ? <Schedule edition={e} moreHref="/programacao" /> : null}
         {e.exhibitors?.length ? <Exhibitors edition={e} limit={6} moreHref="/expositores" /> : null}
-        <Gallery />
-        <About />
         <Location edition={e} />
-        <Editions />
-        <Faq />
+        <About />
+        <Sponsors />
+        <ExhibitorsTeaser />
+        <Gallery photos={photos} captions={false} intro="Um pouco do que rolou nas edições." />
         <Waitlist />
       </Layout>
     );
   }
 
-  const sched = withSchedule(s);
-  const ex = withExhibitors(s);
   return (
     <Layout>
       <Hero />
+      <FoodRibbon />
       <About />
-      {s.featured && <Gallery editionId={s.featured.id} title="Como foi" />}
-      {sched && <Schedule edition={sched} archive moreHref={`/edicoes/${sched.id}`} />}
-      {ex && <Exhibitors edition={ex} archive limit={6} moreHref="/expositores" />}
-      <Editions />
-      <Faq />
+      <Sponsors />
+      <ExhibitorsTeaser />
+      <Gallery photos={photos} captions={false} intro="Um pouco do que rolou nas edições." />
       <Waitlist />
     </Layout>
   );

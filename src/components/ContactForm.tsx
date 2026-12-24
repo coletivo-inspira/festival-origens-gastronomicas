@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { consentText, legal } from '../data/legal';
 import { fallbackContactUrl, hasFormEndpoint, submitForm } from '../lib/forms';
 import { trackEvent } from '../lib/analytics';
+import { ui } from '../lib/ui';
 
 export interface Field {
   name: string;
@@ -24,7 +25,7 @@ interface Props {
   consent: 'newsletter' | 'contact';
 }
 
-const input = 'h-14 w-full border-2 border-cream bg-coal px-4 text-base text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none';
+const input = 'h-12 w-full rounded-xl border border-ink/20 bg-white px-4 text-base text-ink placeholder:text-ink/40 focus:border-sky focus:outline-none focus:ring-2 focus:ring-sky/30';
 
 const ContactForm = ({ kind, fields, submitLabel, successMessage, fallbackMessage, consent }: Props) => {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
@@ -62,9 +63,9 @@ const ContactForm = ({ kind, fields, submitLabel, successMessage, fallbackMessag
     if (ok) form.reset();
   };
 
-  if (status === 'ok') return <p role="status" className="border-2 border-cream bg-coal p-5 text-lg font-semibold">{successMessage}</p>;
+  if (status === 'ok') return <p role="status" className="rounded-xl bg-leaf/10 p-5 text-lg font-semibold text-leaf">{successMessage}</p>;
 
-  const checkbox = 'mt-1 h-6 w-6 shrink-0 accent-[var(--color-ember)]';
+  const checkbox = 'mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-tomato)]';
 
   return (
     <form onSubmit={onSubmit} className="space-y-4" noValidate={false}>
@@ -78,7 +79,7 @@ const ContactForm = ({ kind, fields, submitLabel, successMessage, fallbackMessag
       ))}
 
       {/* Consentimentos: caixas desmarcadas por padrão, texto específico para cada finalidade */}
-      <div className="space-y-3 border-2 border-cream/40 p-4 text-sm leading-snug">
+      <div className="space-y-3 rounded-xl bg-paper p-4 text-sm leading-snug text-ink/85">
         {consent === 'newsletter'
           ? (
             <label className="flex gap-3">
@@ -98,11 +99,11 @@ const ContactForm = ({ kind, fields, submitLabel, successMessage, fallbackMessag
       </div>
 
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
-      <button disabled={status === 'sending'} className="h-14 w-full bg-ember font-display text-xl uppercase tracking-wide text-ink transition active:translate-y-0.5 hover:bg-gold disabled:opacity-60 sm:w-auto sm:px-10">
+      <button disabled={status === 'sending'} className={ui.btnPrimary + ' w-full disabled:opacity-60 sm:w-auto sm:px-10'}>
         {status === 'sending' ? 'Enviando…' : submitLabel}
       </button>
-      {!hasFormEndpoint && <p className="text-xs text-cream/70">Ao enviar, abriremos o contato oficial do festival com sua mensagem pronta (nada é gravado neste site).</p>}
-      {status === 'error' && <p role="alert" className="text-sm font-semibold">Não foi possível enviar agora. Tente novamente ou fale pelo Instagram.</p>}
+      {!hasFormEndpoint && <p className="text-xs text-ink/60">Ao enviar, abriremos o contato oficial do festival com sua mensagem pronta (nada é gravado neste site).</p>}
+      {status === 'error' && <p role="alert" className="text-sm font-semibold text-tomato">Não foi possível enviar agora. Tente novamente ou fale pelo Instagram.</p>}
     </form>
   );
 };

@@ -11,7 +11,7 @@ const ScrollToTopButton = () => {
   }, []);
   if (!visible) return null;
   return (
-    <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Voltar ao topo" className="fixed bottom-6 right-6 z-40 hidden h-12 w-12 items-center justify-center bg-ember text-ink transition hover:bg-gold md:flex">
+    <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Voltar ao topo" className="fixed bottom-6 right-6 z-40 hidden h-12 w-12 items-center justify-center rounded-full bg-ink text-cream shadow-lg transition hover:bg-tomato md:flex">
       <ArrowUp size={22} strokeWidth={3} />
     </button>
   );

@@ -10,20 +10,21 @@ const icons = { home: House, music: Music, food: UtensilsCrossed, map: MapPin, c
 const BottomNav = () => {
   const { pathname: raw } = useLocation();
   const pathname = raw.length > 1 ? raw.replace(/\/+$/, '') : raw; // /programacao/ (GitHub Pages) = /programacao
-  const { mode, edition, featured, past } = useSite();
-  const items = bottomItems({ mode, edition, featured, past });
+  const s = useSite();
+  const items = bottomItems(s);
   return (
-    <nav aria-label="Atalhos" className="fixed inset-x-0 bottom-0 z-50 border-t-2 border-cream/25 bg-coal pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav aria-label="Atalhos" className="fixed inset-x-0 bottom-0 z-50 border-t border-ink/10 bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden">
       <ul className="grid" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
         {items.map(({ label, to, icon }) => {
           const Icon = icons[icon];
-          const active = to === pathname;
-          const cls = cn('flex h-[4.25rem] flex-col items-center justify-center gap-1 text-[11px] font-bold uppercase tracking-wide', active ? 'bg-ember text-ink' : 'text-cream/80');
+          const active = to === pathname || (to === '/edicoes' && pathname.startsWith('/edicoes'));
+          const cls = cn('relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-bold', active ? 'text-tomato' : 'text-ink/65');
+          const bar = active && <span aria-hidden className="absolute inset-x-6 top-0 h-[3px] rounded-b-full bg-tomato" />;
           return (
             <li key={label}>
               {to.includes('#')
-                ? <a href={to} className={cls}><Icon size={22} />{label}</a>
-                : <Link to={to} className={cls} aria-current={active ? 'page' : undefined}><Icon size={22} />{label}</Link>}
+                ? <a href={to} className={cls}>{bar}<Icon size={21} />{label}</a>
+                : <Link to={to} className={cls} aria-current={active ? 'page' : undefined}>{bar}<Icon size={21} />{label}</Link>}
             </li>
           );
         })}

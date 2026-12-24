@@ -33,6 +33,7 @@ export interface Edition {
   id: string; // vira o endereço: /edicoes/<id>
   number?: number; // ex.: 10 (10ª edição)
   title: string; // ex.: 'Churrasco Fest Brasil'
+  theme?: string; // tema curto, vira etiqueta: 'Churrasco', 'Natal', 'Festa Junina'…
   start: string; // início, com fuso: '2026-11-13T17:00:00-03:00'
   end: string; // fim,    com fuso: '2026-11-15T21:00:00-03:00'
   venue: { name: string; address?: string; city: string; state: string };
@@ -46,6 +47,7 @@ export interface Edition {
   hotel?: Hotel;
   summary?: string; // texto curto (cartão e retrospectiva)
   faq?: { q: string; a: string }[]; // perguntas específicas desta edição
+  instagram?: string; // link dos destaques/post da edição no Instagram
   verify?: boolean; // dado lido de imagem: confirmar com o organizador
 }
 

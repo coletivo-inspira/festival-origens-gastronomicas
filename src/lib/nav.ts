@@ -5,10 +5,9 @@ export interface NavItem { name: string; to?: string; href?: string }
 export function navItems(s: SiteState): NavItem[] {
   if (s.mode === 'archive') {
     return [
-      { name: 'Sobre', href: '/#sobre' },
-      ...(withExhibitors(s) ? [{ name: 'Quem participou', to: '/expositores' }] : []),
       { name: 'Edições', to: '/edicoes' },
-      { name: 'FAQ', href: '/#faq' },
+      ...(withExhibitors(s) ? [{ name: 'Expositores', to: '/expositores' }] : []),
+      { name: 'Dúvidas', to: '/duvidas' },
     ];
   }
   const e = s.edition!;
@@ -17,7 +16,7 @@ export function navItems(s: SiteState): NavItem[] {
     ...(e.exhibitors?.length ? [{ name: 'Expositores', to: '/expositores' }] : []),
     { name: 'Como chegar', href: '/#como-chegar' },
     { name: 'Edições', to: '/edicoes' },
-    { name: 'FAQ', href: '/#faq' },
+    { name: 'Dúvidas', to: '/duvidas' },
   ];
 }
 
@@ -28,7 +27,7 @@ export function bottomItems(s: SiteState): BottomItem[] {
   if (s.mode === 'archive') {
     items.push({ label: 'Edições', to: '/edicoes', icon: 'calendar' });
     if (withExhibitors(s)) items.push({ label: 'Expositores', to: '/expositores', icon: 'food' });
-    items.push({ label: 'Avise-me', to: '/#avise-me', icon: 'bell' });
+    items.push({ label: 'Avise-me', to: '/avise-me', icon: 'bell' });
     return items;
   }
   const e = s.edition!;

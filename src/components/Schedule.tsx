@@ -5,10 +5,12 @@ import { cn } from '../lib/cn';
 import { currentSlot } from '../lib/editions';
 import { dateLabel, weekday } from '../lib/format';
 import { useSite } from '../lib/phase';
+import { ui } from '../lib/ui';
 import Section from './Section';
 
 interface Props { edition: Edition; archive?: boolean; standalone?: boolean; moreHref?: string }
 
+/** Programação do palco, por dia (seção escura, "noite de show"). */
 const Schedule = ({ edition, archive = false, standalone = false, moreHref }: Props) => {
   const site = useSite();
   const live = site.mode === 'live' && site.edition?.id === edition.id;
@@ -18,35 +20,36 @@ const Schedule = ({ edition, archive = false, standalone = false, moreHref }: Pr
   const activeIso = picked ?? current?.iso ?? days[0]?.iso;
   const day = days.find((d) => d.iso === activeIso) ?? days[0];
   if (!day) return null;
+  const name = edition.title.replace(/ — .*/, '');
 
   return (
-    <Section id="programacao" kicker={archive ? `Line-up · ${edition.title}` : 'Programação musical'} title={archive ? 'Quem se apresentou' : 'Quem sobe ao palco'} tone="coal" className={standalone ? 'pt-28 md:pt-36' : ''}>
-      <div role="tablist" aria-label="Dias do festival" className="sticky top-16 z-20 -mx-5 mb-6 grid gap-2 bg-coal/95 px-5 py-3 backdrop-blur md:static md:mx-0 md:max-w-xl md:bg-transparent md:px-0 md:py-0" style={{ gridTemplateColumns: `repeat(${Math.min(days.length, 4)}, minmax(0, 1fr))` }}>
+    <Section id="programacao" as={standalone ? 'h1' : 'h2'} kicker={archive ? `Line-up · ${name}` : 'Palco'} title={archive ? 'Quem se apresentou' : 'Programação musical'} tone="night" className={standalone ? 'pt-24 md:pt-32' : ''}>
+      <div role="tablist" aria-label="Dias do festival" className="sticky top-16 z-20 -mx-4 mb-6 flex gap-2 bg-night/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:bg-transparent md:px-0 md:py-0">
         {days.map((d) => (
           <button key={d.iso} role="tab" aria-selected={d.iso === day.iso} onClick={() => setPicked(d.iso)}
-            className={cn('h-14 border-2 font-display text-xl uppercase leading-none transition active:translate-y-0.5', d.iso === day.iso ? 'border-ember bg-ember text-ink' : 'border-cream/40 text-cream hover:border-gold')}>
-            {weekday(d.iso, true)} <span className="text-2xl">{dateLabel(d.iso).slice(0, 2)}</span>
+            className={cn('h-12 flex-1 rounded-full px-4 font-display text-lg uppercase leading-none transition md:flex-none md:px-6', d.iso === day.iso ? 'bg-mustard text-ink' : 'text-cream ring-1 ring-cream/30 hover:ring-cream/70')}>
+            {weekday(d.iso, true)} {dateLabel(d.iso).slice(0, 2)}
           </button>
         ))}
       </div>
 
-      <ol className="border-t-2 border-cream/30">
+      <ol className="space-y-2">
         {day.shows.map((s) => {
           const isNow = current && current.iso === day.iso && current.time === s.time;
           return (
-            <li key={s.time + s.title} className={cn('flex items-center gap-4 border-b-2 border-cream/15 py-4', s.headliner && 'bg-bark px-3 -mx-3 md:mx-0 md:px-4', isNow && 'bg-flame px-3 -mx-3 md:mx-0 md:px-4')}>
-              <span className={cn('w-[4.5rem] shrink-0 font-display text-3xl leading-none md:w-24 md:text-5xl', s.kind === 'show' ? 'text-gold' : 'text-cream/40')}>{s.time}</span>
+            <li key={s.time + s.title} className={cn('flex items-center gap-4 rounded-2xl px-4 py-3.5', isNow ? 'bg-tomato' : s.headliner ? 'bg-cream/10 ring-1 ring-mustard/50' : 'bg-cream/[0.04]')}>
+              <span className={cn('w-16 shrink-0 font-display text-2xl leading-none md:w-20 md:text-3xl', s.kind === 'show' ? 'text-mustard' : 'text-cream/45', isNow && 'text-cream')}>{s.time}</span>
               <div className="min-w-0">
-                <p className={cn(s.kind === 'show' ? 'font-display text-[1.7rem] leading-none md:text-5xl' : 'text-sm font-semibold uppercase tracking-widest text-cream/50')}>{s.title}</p>
-                {isNow && <p className="mt-1 text-xs font-bold uppercase tracking-widest">Rolando agora</p>}
-                {s.headliner && !isNow && <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-ember">Atração principal</p>}
+                <p className={s.kind === 'show' ? 'font-display text-2xl leading-none md:text-3xl' : 'text-sm font-semibold uppercase tracking-widest text-cream/55'}>{s.title}</p>
+                {isNow && <p className="mt-1 text-xs font-bold uppercase tracking-widest">No palco agora</p>}
+                {s.headliner && !isNow && <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-mustard">Atração principal</p>}
               </div>
             </li>
           );
         })}
       </ol>
-      {!archive && <p className="mt-4 text-xs text-cream/50">Horários divulgados pela organização; podem mudar. Acompanhe o Instagram do festival.</p>}
-      {moreHref && !standalone && <Link to={moreHref} className="mt-6 flex h-14 items-center justify-center border-2 border-cream font-display text-xl uppercase tracking-wide transition hover:bg-cream hover:text-ink md:inline-flex md:px-8">{archive ? 'Ver a edição completa' : 'Abrir programação completa'}</Link>}
+      {!archive && <p className="mt-4 text-xs text-cream/55">Horários divulgados pela organização; podem mudar. Acompanhe o Instagram do festival.</p>}
+      {moreHref && !standalone && <Link to={moreHref} className={cn(ui.btnLight, 'mt-6 w-full md:w-auto')}>{archive ? 'Ver a edição completa' : 'Abrir programação completa'}</Link>}
     </Section>
   );
 };

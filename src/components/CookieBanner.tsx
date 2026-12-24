@@ -24,13 +24,13 @@ const CookieBanner = () => {
   const choose = (v: 'granted' | 'denied') => { setConsent(v); syncAnalytics(); setDismissed(true); setForced(false); };
 
   return (
-    <div role="dialog" aria-label="Preferências de cookies" className="fixed inset-x-3 bottom-[5.25rem] z-[60] border-2 border-cream bg-coal p-4 shadow-[6px_6px_0_var(--color-ember)] md:inset-x-auto md:bottom-6 md:left-6 md:max-w-md">
+    <div role="dialog" aria-label="Preferências de cookies" className="fixed inset-x-3 bottom-[4.75rem] z-[60] rounded-2xl bg-cream p-4 text-ink shadow-xl ring-1 ring-ink/15 md:inset-x-auto md:bottom-6 md:left-6 md:max-w-md">
       <p className="text-sm leading-snug">
         Usamos cookies de medição (Google Analytics) para entender como o site é usado. Eles só são ativados se você aceitar. Veja a <Link to="/privacidade" className="font-semibold underline underline-offset-2">Política de Privacidade</Link>.
       </p>
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <button onClick={() => choose('denied')} className="h-12 border-2 border-cream font-display text-lg uppercase tracking-wide hover:bg-cream hover:text-ink">Recusar</button>
-        <button onClick={() => choose('granted')} className="h-12 bg-ember font-display text-lg uppercase tracking-wide text-ink hover:bg-gold">Aceitar</button>
+        <button onClick={() => choose('denied')} className="h-11 rounded-full border-2 border-ink text-sm font-bold hover:bg-ink hover:text-cream">Recusar</button>
+        <button onClick={() => choose('granted')} className="h-11 rounded-full bg-tomato text-sm font-bold text-cream hover:bg-ink">Aceitar</button>
       </div>
     </div>
   );

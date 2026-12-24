@@ -18,7 +18,11 @@ O site decide o que mostrar **pela data**, lendo os arquivos de `src/data/editio
 - Datas com fuso: `2026-12-12T12:00:00-03:00`.
 - Horário de show no formato `'19h40'`. Atração principal: `headliner: true`.
 - Edição antiga sem detalhes? Cadastre só o básico (nome, datas, local e uma frase em `summary`): ela entra na linha do tempo e ganha página em `/edicoes/<id>`.
-- Fotos: `src/assets/media/edicoes/<id>/` (aparecem na página da edição e na retrospectiva).
+- Fotos: `src/assets/media/edicoes/<id>/1.webp, 2.webp…` (a 1 é a capa do cartão; as outras vão para a galeria).
+- Cartaz oficial (arte com a logo): `src/assets/media/banners/<id>.webp`. Vira a capa do cartão, o destaque da Home e da página da edição.
+- Expositores: liste em `exhibitors` com o mesmo nome usado nas outras edições; a página /expositores junta todos sozinha e mostra em quantas edições cada um esteve.
+- `theme` (etiqueta curta, ex.: 'Natal') e `instagram` (link do destaque da edição) são opcionais.
+- O número de edições e a lista de cidades do site são calculados sozinhos; não precisa mexer em mais nada.
 - Dados incertos: marque `verify: true` para lembrar de confirmar.
 - Para ver como o site fica numa data qualquer (teste local de build):
   `PRERENDER_NOW=2026-12-12T15:00:00-03:00 npm run build` (Linux/Mac) ou, no PowerShell, `$env:PRERENDER_NOW='2026-12-12T15:00:00-03:00'; npm run build`.

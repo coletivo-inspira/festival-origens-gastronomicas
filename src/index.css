@@ -5,38 +5,45 @@
 @import "@fontsource/inter/latin-700.css";
 @import "tailwindcss";
 
+/* Paleta de feira: papel kraft, tinta marrom e as cores das tendas/velas das edições. */
 @theme {
-  --color-coal: #14100d;
-  --color-char: #1d1510;
-  --color-bark: #2a1b12;
-  --color-ember: #ee6a1c;
-  --color-flame: #c9301a;
-  --color-gold: #e0ac45;
-  --color-cream: #f6ebdd;
-  --color-paper: #f2e4cb;
-  --color-ink: #1a110a;
+  --color-paper: #f6eddc;   /* fundo principal */
+  --color-kraft: #ecdcbf;   /* seções alternadas */
+  --color-cream: #fffaf1;   /* cartões */
+  --color-ink: #2a1a10;     /* texto */
+  --color-night: #1d1511;   /* seções noturnas (palco) */
+  --color-tomato: #c23b23;
+  --color-mustard: #f1b232;
+  --color-leaf: #2d7a4c;
+  --color-sky: #2b5c9e;
+  --color-gold: #c9962f;
 
   --font-display: 'Anton', 'Impact', sans-serif;
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
-body { background: var(--color-coal); color: var(--color-cream); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
-::selection { background: var(--color-ember); color: #fff; }
-:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+::selection { background: var(--color-mustard); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
-/* textura de grelha, bem sutil */
-.grill {
-  background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgba(246, 235, 221, 0.035) 22px 24px);
-}
+/* esconde a barra de rolagem horizontal das faixas deslizáveis */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 32s linear infinite; }
 
+@keyframes ribbon { to { transform: translateX(-50%); } }
+@keyframes ribbon-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.ribbon { animation: ribbon 70s linear infinite; }
+.ribbon-rev { animation: ribbon-rev 110s linear infinite; }
+
 @keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
 .live-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -44,4 +51,4 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 /* espaço para a barra inferior no celular */
-@media (max-width: 767px) { body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); } }
+@media (max-width: 767px) { body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); } }

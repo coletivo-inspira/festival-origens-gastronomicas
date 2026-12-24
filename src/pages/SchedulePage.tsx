@@ -14,7 +14,7 @@ const SchedulePage = () => {
     <Layout>
       {e
         ? <Schedule edition={e} archive={archive} standalone />
-        : <Section kicker="Programação" title="Em breve" intro="A programação da próxima edição será divulgada aqui. Cadastre-se para ser avisado." className="pt-28 md:pt-36"><span /></Section>}
+        : <Section kicker="Programação" title="Em breve" intro="A programação da próxima edição será divulgada aqui. Cadastre-se para ser avisado." className="pt-24 md:pt-32"><span /></Section>}
       {s.edition ? <Location edition={s.edition} /> : <Waitlist />}
     </Layout>
   );

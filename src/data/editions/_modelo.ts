@@ -8,6 +8,7 @@ import { defineEdition } from '../types';
 export default defineEdition({
   id: '2026-12-cidade', // único; vira /edicoes/2026-12-cidade
   title: 'Nome da edição',
+  theme: 'Tema curto', // etiqueta no cartão (ex.: 'Natal', 'Churrasco')
   start: '2026-12-12T12:00:00-03:00',
   end: '2026-12-13T21:00:00-03:00',
   venue: { name: 'Nome do local', address: 'Rua tal, 123 – Bairro', city: 'Cidade', state: 'MG' },
@@ -28,4 +29,6 @@ export default defineEdition({
     { name: 'Nome do expositor', category: 'Carnes e churrasco', specialties: ['Prato 1', 'Prato 2'] },
   ],
   summary: 'Uma frase sobre a edição.',
+  instagram: 'https://www.instagram.com/stories/highlights/ID/', // destaque da edição (opcional)
+  // Fotos: coloque em src/assets/media/edicoes/<id>/ (1.webp é a capa)
 });

@@ -8,6 +8,7 @@ const root = process.cwd();
 const dist = path.join(root, 'dist');
 const env = loadEnv('production', root, 'VITE_');
 const siteUrl = (env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
+const gsc = (env.VITE_GOOGLE_SITE_VERIFICATION || '').trim(); // código do Google Search Console (opcional)
 
 // "Agora" do build: o HTML é gerado para este instante e o navegador começa com o mesmo valor (hidratação sem erro).
 const buildNow = process.env.PRERENDER_NOW ? new Date(process.env.PRERENDER_NOW).getTime() : Date.now(); // PRERENDER_NOW só para testes
@@ -22,8 +23,10 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const abs = (p) => (siteUrl ? `${siteUrl}${p}` : p);
 const canonicalPath = (p) => (p === '/' ? '/' : `${p}/`);
 
-function headFor(meta, { jsonld = false } = {}) {
+function headFor(meta) {
   const url = abs(canonicalPath(meta.path));
+  const ld = meta.noindex ? null : mod.routeJsonLd(siteUrl, state, meta.path);
+  const image = abs(mod.routeImage(meta.path));
   const tags = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
@@ -35,12 +38,13 @@ function headFor(meta, { jsonld = false } = {}) {
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     siteUrl ? `<meta property="og:url" content="${esc(url)}" />` : '',
-    `<meta property="og:image" content="${esc(abs('/og.jpg'))}" />`,
-    '<meta property="og:image:width" content="1200" />',
-    '<meta property="og:image:height" content="630" />',
+    `<meta property="og:image" content="${esc(image)}" />`,
+    image.endsWith('/og.jpg') ? '<meta property="og:image:width" content="1200" />' : '',
+    image.endsWith('/og.jpg') ? '<meta property="og:image:height" content="630" />' : '',
+    gsc && meta.path === '/' ? `<meta name="google-site-verification" content="${esc(gsc)}" />` : '',
     '<meta name="twitter:card" content="summary_large_image" />',
     `<script>window.__BUILD_NOW__=${buildNow}</script>`,
-    jsonld ? `<script type="application/ld+json">${JSON.stringify(mod.buildJsonLd(siteUrl, state)).replace(/</g, '\\u003c')}</script>` : '',
+    ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : '',
   ];
   return tags.filter(Boolean).join('\n    ');
 }
@@ -50,12 +54,12 @@ function write(file, html) {
   fs.writeFileSync(file, html);
 }
 
-const page = (meta, url, opts) =>
-  template.replace('<!--app-head-->', headFor(meta, opts)).replace('<!--app-html-->', mod.render(url));
+const page = (meta, url) =>
+  template.replace('<!--app-head-->', headFor(meta)).replace('<!--app-html-->', mod.render(url));
 
 for (const meta of routes) {
   const out = meta.path === '/' ? path.join(dist, 'index.html') : path.join(dist, meta.path, 'index.html');
-  write(out, page(meta, meta.path, { jsonld: meta.path === '/' }));
+  write(out, page(meta, meta.path));
 }
 write(path.join(dist, '404.html'), page(mod.notFoundMeta, '/pagina-nao-encontrada'));
 
