@@ -11,6 +11,7 @@ export const render = (url: string) =>
   );
 
 export { getRoutes, notFoundMeta, SITE_NAME } from './seo';
+export { site } from './data/site';
 export { buildJsonLd, routeJsonLd, routeImage } from './lib/jsonld';
 export { getSiteState } from './lib/editions';
 export { controllerComplete } from './data/legal';

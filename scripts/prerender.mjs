@@ -7,7 +7,6 @@ import { loadEnv } from 'vite';
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 const env = loadEnv('production', root, 'VITE_');
-const siteUrl = (env.VITE_SITE_URL || '').trim().replace(/\/+$/, '');
 const gsc = (env.VITE_GOOGLE_SITE_VERIFICATION || '').trim(); // código do Google Search Console (opcional)
 
 // "Agora" do build: o HTML é gerado para este instante e o navegador começa com o mesmo valor (hidratação sem erro).
@@ -15,6 +14,8 @@ const buildNow = process.env.PRERENDER_NOW ? new Date(process.env.PRERENDER_NOW)
 globalThis.__BUILD_NOW__ = buildNow;
 
 const mod = await import(pathToFileURL(path.join(root, 'dist-ssr/entry-server.js')).href);
+// Endereço do site: variável VITE_SITE_URL (se houver) ou o definido em src/data/site.ts.
+const siteUrl = (env.VITE_SITE_URL || mod.site.url || '').trim().replace(/\/+$/, '');
 const state = mod.getSiteState(buildNow);
 const routes = mod.getRoutes(state);
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -76,6 +77,6 @@ if (siteUrl && !/\.github\.io$/.test(new URL(siteUrl).hostname)) write(path.join
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
 
 console.log(`\nprerender (${state.mode}${state.edition ? `: ${state.edition.id}` : ''}): ${routes.length} páginas + 404${siteUrl ? ' + sitemap' : ''}`);
-if (!siteUrl) console.warn('⚠️  VITE_SITE_URL não definido: sem canonical, sitemap, CNAME e og:image absoluto. Defina o domínio (ex.: https://seudominio.com.br).');
+if (!siteUrl) console.warn('⚠️  Endereço do site não definido (site.url em src/data/site.ts ou VITE_SITE_URL): sem canonical, sitemap, CNAME e og:image absoluto.');
 if (!mod.controllerComplete) console.warn('⚠️  src/data/legal.ts ainda tem campos entre colchetes (razão social, CNPJ, endereço, e-mail do titular). Preencha antes de publicar.');
 if (!env.VITE_FORM_ENDPOINT) console.warn('⚠️  VITE_FORM_ENDPOINT não definido: os formulários não gravam na planilha (usam o fallback Instagram/WhatsApp).');

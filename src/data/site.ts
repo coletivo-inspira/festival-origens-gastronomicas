@@ -3,6 +3,8 @@
 
 export const site = {
   name: 'Festival Origens Gastronômicas',
+  // Endereço oficial do site (sitemap, canonical, imagens de compartilhamento). A variável VITE_SITE_URL, se definida, tem prioridade.
+  url: 'https://festivalorigensgastronomicas.inspira.dev.br',
   tagline: 'O maior e melhor festival gastronômico de Minas',
   // Frase de abertura do "Sobre". {cities} e {n} são preenchidos sozinhos.
   about:
