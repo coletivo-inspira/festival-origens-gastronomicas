@@ -14,8 +14,8 @@ const Help = ({ className }: { className?: string }) => (
     <p className="mt-2 text-[15px] leading-relaxed text-cream/75">Mande uma mensagem para o festival no Instagram. A organização responde por lá.</p>
     <div className="mt-5 flex flex-col gap-2.5">
       <a href={contacts.instagram} target="_blank" rel="noopener noreferrer" className={cn(ui.btnPrimary, 'justify-center')}><FaInstagram size={18} /> Falar no Instagram</a>
-      <Link to="/avise-me" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-bold text-cream ring-1 ring-cream/30 transition hover:bg-cream/10"><Bell size={17} /> Quero ser avisado</Link>
-      <Link to="/seja-expositor" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-bold text-cream ring-1 ring-cream/30 transition hover:bg-cream/10"><Store size={17} /> Sou expositor</Link>
+      <Link to="/avise-me/" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-bold text-cream ring-1 ring-cream/30 transition hover:bg-cream/10"><Bell size={17} /> Quero ser avisado</Link>
+      <Link to="/seja-expositor/" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-bold text-cream ring-1 ring-cream/30 transition hover:bg-cream/10"><Store size={17} /> Sou expositor</Link>
     </div>
   </div>
 );

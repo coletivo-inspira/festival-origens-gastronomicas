@@ -1,5 +1,5 @@
 import { site } from './data/site';
-import { aboutText, allExhibitors, cities, editions, withSchedule, type SiteState } from './lib/editions';
+import { allExhibitors, cities, editions, withSchedule, type SiteState } from './lib/editions';
 import { formatRange, year } from './lib/format';
 
 export const SITE_NAME = site.name;
@@ -21,10 +21,15 @@ export function getRoutes(s: SiteState): RouteMeta[] {
   const home: RouteMeta = e
     ? {
         path: '/',
-        title: `${e.title} em ${e.venue.city} (${formatRange(e.start, e.end)}) | ${SITE_NAME}`,
+        title: `${SITE_NAME}: ${e.title.replace(/ — .*/, '')} em ${e.venue.city}`,
         description: `${SITE_NAME} apresenta ${e.title}: ${formatRange(e.start, e.end)} de ${year(e.start)} em ${e.venue.name}, ${e.venue.city}/${e.venue.state}.${e.free ? ' Entrada gratuita.' : ''}${e.stations ? ` Mais de ${e.stations} estações gastronômicas.` : ''}`,
       }
-    : { path: '/', title: `${SITE_NAME} | ${site.tagline}`, description: `${aboutText(s.held)} Cadastre-se para saber da próxima edição.` };
+    : {
+        // Título com até ~60 caracteres (o Google corta o resto) e descrição com até ~160.
+        path: '/',
+        title: `${SITE_NAME} | Festival gastronômico em BH`,
+        description: `Festival gastronômico de BH e Minas: churrasco, comida mineira, pratos do mundo, chopp e música ao vivo, quase sempre com entrada gratuita. Já são ${s.held} edições.`,
+      };
 
   const routes: RouteMeta[] = [
     home,

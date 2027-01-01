@@ -18,7 +18,7 @@ const BecomeExhibitor = () => (
         { icon: Megaphone, text: 'Patrocínio e divulgação para marcas' },
       ]}
       aside={
-        <Link to="/avise-me" className={cn(ui.card, 'group flex items-center gap-4 p-4 transition hover:-translate-y-0.5')}>
+        <Link to="/avise-me/" className={cn(ui.card, 'group flex items-center gap-4 p-4 transition hover:-translate-y-0.5')}>
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-kraft text-ink"><Bell size={20} /></span>
           <span className="min-w-0 flex-1">
             <span className="block font-display text-lg uppercase leading-none">Só quer visitar?</span>

@@ -23,7 +23,7 @@ const ExhibitorsTeaser = () => {
         {rest > 0 && <li className="rounded-full px-3.5 py-2 text-sm font-semibold text-ink/60">e mais {rest}</li>}
       </ul>
       <div className="mt-8 md:text-left">
-        <Link to="/expositores" className={cn(ui.btnPrimary, 'w-full justify-center sm:w-auto')}>Ver expositores e pratos <ArrowRight size={17} /></Link>
+        <Link to="/expositores/" className={cn(ui.btnPrimary, 'w-full justify-center sm:w-auto')}>Ver expositores e pratos <ArrowRight size={17} /></Link>
       </div>
     </Section>
   );

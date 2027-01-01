@@ -14,12 +14,12 @@ const Footer = () => (
           <p className="text-sm text-cream/75"><span className="font-display text-xl uppercase text-cream">{site.name}</span><br />{site.tagline}.</p>
         </div>
         <ul className="space-y-2.5 text-[15px] font-semibold">
-          <li><Link to="/edicoes" className="hover:text-mustard">Edições</Link></li>
-          <li><Link to="/expositores" className="hover:text-mustard">Expositores</Link></li>
-          <li><Link to="/duvidas" className="hover:text-mustard">Dúvidas</Link></li>
-          <li><Link to="/avise-me" className="hover:text-mustard">Quero ser avisado</Link></li>
-          <li><Link to="/seja-expositor" className="text-mustard hover:underline">Seja expositor ou patrocinador →</Link></li>
-          <li><Link to="/privacidade" className="text-sm font-normal text-cream/70 hover:text-mustard">Política de Privacidade</Link></li>
+          <li><Link to="/edicoes/" className="hover:text-mustard">Edições</Link></li>
+          <li><Link to="/expositores/" className="hover:text-mustard">Expositores</Link></li>
+          <li><Link to="/duvidas/" className="hover:text-mustard">Dúvidas</Link></li>
+          <li><Link to="/avise-me/" className="hover:text-mustard">Quero ser avisado</Link></li>
+          <li><Link to="/seja-expositor/" className="text-mustard hover:underline">Seja expositor ou patrocinador →</Link></li>
+          <li><Link to="/privacidade/" className="text-sm font-normal text-cream/70 hover:text-mustard">Política de Privacidade</Link></li>
           {analyticsConfigured && <li><button onClick={openCookiePrefs} className="text-left text-sm font-normal text-cream/70 hover:text-mustard">Preferências de cookies</button></li>}
         </ul>
         <ul className="space-y-2.5 text-[15px] font-semibold">

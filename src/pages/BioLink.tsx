@@ -35,11 +35,11 @@ const BioLink = () => {
 
         <div className="mt-8 space-y-2.5">
           {e && <a href={mapsUrlFor(e)} target="_blank" rel="noopener noreferrer" className={cn(ui.btnPrimary, 'h-14 w-full text-base')}><Navigation size={19} /> Ir para o local</a>}
-          {e?.schedule?.length ? <Link to="/programacao" className={row}><Music size={19} /> Programação</Link> : null}
-          {withExhibitors(s) ? <Link to="/expositores" className={row}><UtensilsCrossed size={19} /> Expositores</Link> : null}
+          {e?.schedule?.length ? <Link to="/programacao/" className={row}><Music size={19} /> Programação</Link> : null}
+          {withExhibitors(s) ? <Link to="/expositores/" className={row}><UtensilsCrossed size={19} /> Expositores</Link> : null}
           {e ? <a href="/#como-chegar" className={row}><MapPin size={19} /> Como chegar</a> : null}
-          <Link to="/edicoes" className={row}><CalendarDays size={19} /> Edições e fotos</Link>
-          <a href="/avise-me" className={row}>Quero ser avisado</a>
+          <Link to="/edicoes/" className={row}><CalendarDays size={19} /> Edições e fotos</Link>
+          <a href="/avise-me/" className={row}>Quero ser avisado</a>
           <a href={contacts.instagram} target="_blank" rel="noopener noreferrer" className={row}><FaInstagram size={19} /> Instagram</a>
         </div>
       </div>

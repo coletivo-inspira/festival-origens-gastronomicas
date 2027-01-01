@@ -50,7 +50,7 @@ const Gallery = ({ photos, title = 'Clima do festival', kicker = 'Fotos', intro,
               onTouchStart={() => setHover(i)} onTouchEnd={() => window.setTimeout(() => setHover(null), 1500)}
               className={cn('relative transition-all duration-700 ease-out', spanFor(i), active ? 'z-20' : 'z-0')}
               style={{ transform: active ? `scale(1.05) rotate(${rot}deg)` : `rotate(${rot * 0.4}deg)` }}>
-              {e && captions ? <Link to={`/edicoes/${e.id}`} className="block h-full">{tile}</Link> : tile}
+              {e && captions ? <Link to={`/edicoes/${e.id}/`} className="block h-full">{tile}</Link> : tile}
             </li>
           );
         })}

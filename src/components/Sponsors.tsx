@@ -56,7 +56,7 @@ const Sponsors = () => {
 
         <p className="mt-8 text-center text-[15px] text-ink/70">
           Quer ver sua marca aqui?{' '}
-          <Link to="/seja-expositor" className="inline-flex items-center gap-1 font-bold text-tomato hover:underline">Seja patrocinador <ArrowRight size={16} /></Link>
+          <Link to="/seja-expositor/" className="inline-flex items-center gap-1 font-bold text-tomato hover:underline">Seja patrocinador <ArrowRight size={16} /></Link>
         </p>
       </div>
     </section>

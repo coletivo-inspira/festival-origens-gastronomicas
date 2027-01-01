@@ -65,7 +65,7 @@ const Editions = () => {
   return (
     <Section id="edicoes" kicker="Por onde passamos" title="Edições do festival" tone="kraft"
       intro={`${held} edições em ${cities.length} cidades, cada uma com um tema. Passe o mouse para pausar.`}
-      action={<Link to="/edicoes" className="hidden items-center gap-2 font-bold text-tomato hover:text-ink md:inline-flex">Ver todas <ArrowRight size={18} /></Link>}>
+      action={<Link to="/edicoes/" className="hidden items-center gap-2 font-bold text-tomato hover:text-ink md:inline-flex">Ver todas <ArrowRight size={18} /></Link>}>
       <div className="relative" onMouseEnter={pause} onMouseLeave={resume}>
         <button type="button" onClick={() => move(-1)} aria-label="Edições anteriores" className={arrow + ' -left-4'}><ChevronLeft size={24} /></button>
         <button type="button" onClick={() => move(1)} aria-label="Mais edições" className={arrow + ' -right-4'}><ChevronRight size={24} /></button>
@@ -78,7 +78,7 @@ const Editions = () => {
           ))}
         </ul>
       </div>
-      <Link to="/edicoes" className="mt-5 inline-flex items-center gap-2 font-bold text-tomato md:hidden">Ver todas as edições <ArrowRight size={18} /></Link>
+      <Link to="/edicoes/" className="mt-5 inline-flex items-center gap-2 font-bold text-tomato md:hidden">Ver todas as edições <ArrowRight size={18} /></Link>
     </Section>
   );
 };

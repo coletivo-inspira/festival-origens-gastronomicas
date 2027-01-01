@@ -44,15 +44,15 @@ const StatusCard = ({ e, mode, now }: { e: Edition; mode: 'before' | 'live' | 'a
       <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
         {mode === 'archive' ? (
           <>
-            <Link to={`/edicoes/${e.id}`} className={ui.btnPrimary}>Ver como foi <ArrowRight size={17} /></Link>
-            <a href="/avise-me" className={ui.btnOutline}>Quero saber da próxima</a>
+            <Link to={`/edicoes/${e.id}/`} className={ui.btnPrimary}>Ver como foi <ArrowRight size={17} /></Link>
+            <a href="/avise-me/" className={ui.btnOutline}>Quero saber da próxima</a>
           </>
         ) : (
           <>
             <a href={mapsUrlFor(e)} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('hero_local')} className={ui.btnPrimary}><Navigation size={17} /> Ir para o local</a>
             {e.schedule?.length
-              ? <Link to="/programacao" className={ui.btnOutline}>Programação</Link>
-              : <a href="/avise-me" className={ui.btnOutline}>Quero ser avisado</a>}
+              ? <Link to="/programacao/" className={ui.btnOutline}>Programação</Link>
+              : <a href="/avise-me/" className={ui.btnOutline}>Quero ser avisado</a>}
           </>
         )}
       </div>
@@ -76,7 +76,7 @@ const PosterWall = ({ featured }: { featured: Edition }) => {
         <img src={bannerOf(others[0].id)} alt="" aria-hidden loading="lazy"
           className="absolute right-[-14%] top-[4%] w-[62%] rotate-[8deg] rounded-xl opacity-90 shadow-2xl ring-1 ring-cream/10" />
       )}
-      <Link to={`/edicoes/${featured.id}`} className="group relative block -rotate-1 transition duration-300 hover:rotate-0 hover:scale-[1.02]">
+      <Link to={`/edicoes/${featured.id}/`} className="group relative block -rotate-1 transition duration-300 hover:rotate-0 hover:scale-[1.02]">
         <img src={main} alt={`Cartaz oficial: ${featured.title}`} fetchPriority="high"
           className="w-full rounded-2xl shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] ring-1 ring-cream/15" />
         <span className="absolute -bottom-3 right-4 rotate-2 rounded-full bg-mustard px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink shadow">Cartaz oficial · {ordinal(featured.number)}</span>
@@ -99,8 +99,10 @@ const Hero = () => {
         {/* esquerda: logo em destaque + sobre o festival */}
         <div className="text-center md:text-left">
           <Logo priority className="mx-auto h-52 w-auto drop-shadow-[0_22px_36px_rgba(0,0,0,0.65)] md:mx-0 md:h-80" />
-          <h1 className={cn('mt-6 leading-[0.92]', 'text-[clamp(2.2rem,8vw,3.6rem)]')}>
-            Comida boa de <span className="text-mustard">todo canto</span>, num só lugar.
+          {/* O nome do festival faz parte do título principal (h1): é o sinal mais forte para a busca pelo nome no Google. */}
+          <h1 className="mt-6">
+            <span className="block font-sans text-xs font-bold uppercase tracking-[0.18em] text-mustard md:text-sm">Festival Origens Gastronômicas</span>
+            <span className="mt-2 block text-[clamp(2.2rem,8vw,3.6rem)] leading-[0.92]">Comida boa de <span className="text-mustard">todo canto</span>, num só lugar.</span>
           </h1>
           <p className="mx-auto mt-4 max-w-lg text-base text-cream/80 md:mx-0 md:text-lg">
             Sabores que contam histórias. Tradições que unem gerações. Gastronomia, música e diversão para a família inteira.

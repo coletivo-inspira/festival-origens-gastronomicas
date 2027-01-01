@@ -46,7 +46,7 @@ const AllExhibitors = ({ first = true }: { first?: boolean }) => {
                   {x.specialties.length > 0 && <p className="mt-2 text-[15px] leading-snug text-ink/75">{x.specialties.slice(0, 4).join(' · ')}</p>}
                   <div className="mt-auto flex flex-wrap gap-1 pt-4">
                     {x.editions.map((e) => (
-                      <Link key={e.id} to={`/edicoes/${e.id}`} title={e.title} className="rounded-full bg-paper px-2 py-0.5 text-[11px] font-bold text-ink/70 ring-1 ring-ink/10 hover:text-tomato">{e.number ? `${e.number}ª` : shortRange(e.start, e.end)}</Link>
+                      <Link key={e.id} to={`/edicoes/${e.id}/`} title={e.title} className="rounded-full bg-paper px-2 py-0.5 text-[11px] font-bold text-ink/70 ring-1 ring-ink/10 hover:text-tomato">{e.number ? `${e.number}ª` : shortRange(e.start, e.end)}</Link>
                     ))}
                   </div>
                 </div>

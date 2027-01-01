@@ -16,7 +16,7 @@ const EditionCard = ({ edition: e, now, className }: Props) => {
   const count = editionGallery(e.id).length;
   const status = editionStatus(e, now);
   return (
-    <Link to={`/edicoes/${e.id}`} className={cn(ui.card, 'group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(42,26,16,0.6)]', className)}>
+    <Link to={`/edicoes/${e.id}/`} className={cn(ui.card, 'group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(42,26,16,0.6)]', className)}>
       <div className="relative aspect-[4/5] overflow-hidden bg-night">
         {cover
           ? <img src={cover} alt={`Foto da edição ${e.title}`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />

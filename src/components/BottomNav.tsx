@@ -17,7 +17,8 @@ const BottomNav = () => {
       <ul className="grid" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
         {items.map(({ label, to, icon }) => {
           const Icon = icons[icon];
-          const active = to === pathname || (to === '/edicoes' && pathname.startsWith('/edicoes'));
+          const target = to.length > 1 ? to.replace(/\/+$/, '') : to; // links terminam em / (padrão do GitHub Pages)
+          const active = target === pathname || (target === '/edicoes' && pathname.startsWith('/edicoes'));
           const cls = cn('relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-bold', active ? 'text-tomato' : 'text-ink/65');
           const bar = active && <span aria-hidden className="absolute inset-x-6 top-0 h-[3px] rounded-b-full bg-tomato" />;
           return (

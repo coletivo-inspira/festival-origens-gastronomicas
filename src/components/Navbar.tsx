@@ -23,7 +23,7 @@ const Navbar = () => {
             ? <NavLink key={l.name} to={l.to} className={({ isActive }) => cn(linkCls, isActive && 'text-tomato')}>{l.name}</NavLink>
             : <a key={l.name} href={l.href} className={linkCls}>{l.name}</a>)}
           <a href={contacts.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram do festival" className="text-ink/75 hover:text-tomato"><FaInstagram size={20} /></a>
-          <Link to="/seja-expositor" className="inline-flex h-10 items-center rounded-full bg-tomato px-4 text-sm font-bold text-cream transition hover:bg-ink">Seja expositor</Link>
+          <Link to="/seja-expositor/" className="inline-flex h-10 items-center rounded-full bg-tomato px-4 text-sm font-bold text-cream transition hover:bg-ink">Seja expositor</Link>
         </div>
         <a href={contacts.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram do festival" className="flex h-11 w-11 items-center justify-center rounded-full ring-1 ring-ink/15 md:hidden"><FaInstagram size={21} /></a>
       </nav>

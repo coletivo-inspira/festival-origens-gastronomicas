@@ -90,7 +90,7 @@ const ContactForm = ({ kind, fields, submitLabel, successMessage, fallbackMessag
           : <p>{consentText.contact}</p>}
         <label className="flex gap-3">
           <input type="checkbox" name="aceite_politica" required className={checkbox} />
-          <span>Li e concordo com a <Link to="/privacidade" target="_blank" className="font-semibold underline underline-offset-2">Política de Privacidade</Link>.</span>
+          <span>Li e concordo com a <Link to="/privacidade/" target="_blank" className="font-semibold underline underline-offset-2">Política de Privacidade</Link>.</span>
         </label>
         <label className="flex gap-3">
           <input type="checkbox" name="maior_18" required className={checkbox} />

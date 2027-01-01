@@ -14,6 +14,7 @@ import { editionStatus, findEdition, getDays, mapsUrlFor, neighbors, ordinal } f
 import { formatRange, shortRange, year } from '../lib/format';
 import { bannerOf, coverOf, editionGallery } from '../lib/media';
 import { useSite } from '../lib/phase';
+import { editionStory } from '../lib/story';
 import { ui } from '../lib/ui';
 import NotFound from './NotFound';
 
@@ -21,7 +22,7 @@ const NeighborLink = ({ e, dir }: { e?: Edition; dir: 'prev' | 'next' }) => {
   if (!e) return <span />;
   const cover = coverOf(e.id);
   return (
-    <Link to={`/edicoes/${e.id}`} className={cn(ui.card, 'group flex items-center gap-3 p-3', dir === 'next' && 'flex-row-reverse text-right')}>
+    <Link to={`/edicoes/${e.id}/`} className={cn(ui.card, 'group flex items-center gap-3 p-3', dir === 'next' && 'flex-row-reverse text-right')}>
       {cover ? <img src={cover} alt="" loading="lazy" className="h-16 w-14 shrink-0 rounded-lg object-cover" /> : <span className="h-16 w-14 shrink-0 rounded-lg bg-kraft" />}
       <span className="min-w-0">
         <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-ink/55" style={{ justifyContent: dir === 'next' ? 'flex-end' : undefined }}>
@@ -52,7 +53,7 @@ const EditionPage = () => {
     <Layout>
       <section className="bg-paper pb-12 pt-20 md:pb-16 md:pt-28">
         <div className="mx-auto max-w-6xl px-4 md:px-8">
-          <Link to="/edicoes" className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/70 hover:text-tomato"><ArrowLeft size={16} /> Todas as edições</Link>
+          <Link to="/edicoes/" className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/70 hover:text-tomato"><ArrowLeft size={16} /> Todas as edições</Link>
           <div className="mt-5 grid gap-8 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-start md:gap-12">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -85,7 +86,7 @@ const EditionPage = () => {
               <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 {!past && <a href={mapsUrlFor(e)} target="_blank" rel="noopener noreferrer" className={ui.btnPrimary}><Navigation size={17} /> Ir para o local</a>}
                 {e.instagram && <a href={e.instagram} target="_blank" rel="noopener noreferrer" className={past ? ui.btnPrimary : ui.btnOutline}><FaInstagram size={18} /> {past ? 'Ver os stories da edição' : 'Ver no Instagram'}</a>}
-                {past && <a href="/avise-me" className={ui.btnOutline}>Avise-me da próxima</a>}
+                {past && <a href="/avise-me/" className={ui.btnOutline}>Avise-me da próxima</a>}
               </div>
             </div>
 
@@ -97,6 +98,11 @@ const EditionPage = () => {
                 : <div className="flex aspect-[4/3] items-center md:aspect-[4/5] justify-center rounded-3xl bg-night p-10"><Logo className="w-3/4" /></div>}
               <span className="absolute -bottom-3 left-4 -rotate-2 bg-mustard px-3 py-1.5 font-display text-2xl uppercase leading-none text-ink shadow">{shortRange(e.start, e.end)} {year(e.start)}</span>
             </div>
+          </div>
+
+          <div className="mt-12 max-w-3xl">
+            <h2 className="text-3xl leading-none md:text-4xl">{past ? 'Como foi' : 'Como vai ser'} em {e.venue.city}</h2>
+            {editionStory(e, past).map((p) => <p key={p.slice(0, 40)} className="mt-4 text-[17px] leading-relaxed text-ink/80">{p}</p>)}
           </div>
 
           {e.amenities?.length ? (

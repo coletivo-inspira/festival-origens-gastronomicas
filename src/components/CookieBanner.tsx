@@ -26,7 +26,7 @@ const CookieBanner = () => {
   return (
     <div role="dialog" aria-label="Preferências de cookies" className="fixed inset-x-3 bottom-[4.75rem] z-[60] rounded-2xl bg-cream p-4 text-ink shadow-xl ring-1 ring-ink/15 md:inset-x-auto md:bottom-6 md:left-6 md:max-w-md">
       <p className="text-sm leading-snug">
-        Usamos cookies de medição (Google Analytics) para entender como o site é usado. Eles só são ativados se você aceitar. Veja a <Link to="/privacidade" className="font-semibold underline underline-offset-2">Política de Privacidade</Link>.
+        Usamos cookies de medição (Google Analytics) para entender como o site é usado. Eles só são ativados se você aceitar. Veja a <Link to="/privacidade/" className="font-semibold underline underline-offset-2">Política de Privacidade</Link>.
       </p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button onClick={() => choose('denied')} className="h-11 rounded-full border-2 border-ink text-sm font-bold hover:bg-ink hover:text-cream">Recusar</button>

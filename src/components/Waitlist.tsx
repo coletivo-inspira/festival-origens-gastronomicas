@@ -30,8 +30,8 @@ const Waitlist = () => {
           <h2 className="mt-3 text-[clamp(2.3rem,8vw,4rem)] leading-[0.95]">{archive ? 'Quer saber da próxima?' : 'Receba as novidades'}</h2>
         </div>
         <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-5">
-          <Card strong to="/avise-me" icon={Bell} title="Quero ser avisado" text="Receba primeiro a data, o local, os expositores e as atrações da próxima edição." cta="Cadastrar meu contato" />
-          <Card to="/seja-expositor" icon={Store} title="Sou expositor ou marca" text="Quer levar sua cozinha ou sua marca para o festival? Fale com a organização." cta="Quero expor" />
+          <Card strong to="/avise-me/" icon={Bell} title="Quero ser avisado" text="Receba primeiro a data, o local, os expositores e as atrações da próxima edição." cta="Cadastrar meu contato" />
+          <Card to="/seja-expositor/" icon={Store} title="Sou expositor ou marca" text="Quer levar sua cozinha ou sua marca para o festival? Fale com a organização." cta="Quero expor" />
         </div>
       </div>
     </section>

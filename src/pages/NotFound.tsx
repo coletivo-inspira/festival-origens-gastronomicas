@@ -10,7 +10,7 @@ const NotFound = () => (
       <p className="mt-3 text-ink/70">O endereço mudou ou não existe mais.</p>
       <div className="mt-8 flex flex-col gap-2.5 sm:flex-row">
         <Link to="/" className={ui.btnPrimary}>Voltar ao início</Link>
-        <Link to="/edicoes" className={ui.btnOutline}>Ver edições</Link>
+        <Link to="/edicoes/" className={ui.btnOutline}>Ver edições</Link>
       </div>
     </section>
   </Layout>

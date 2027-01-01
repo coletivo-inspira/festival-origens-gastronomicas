@@ -32,8 +32,8 @@ const Home = () => {
       <Layout>
         <Hero />
         <FoodRibbon />
-        {e.schedule?.length ? <Schedule edition={e} moreHref="/programacao" /> : null}
-        {e.exhibitors?.length ? <Exhibitors edition={e} limit={6} moreHref="/expositores" /> : null}
+        {e.schedule?.length ? <Schedule edition={e} moreHref="/programacao/" /> : null}
+        {e.exhibitors?.length ? <Exhibitors edition={e} limit={6} moreHref="/expositores/" /> : null}
         <Location edition={e} />
         <About />
         <Sponsors />
